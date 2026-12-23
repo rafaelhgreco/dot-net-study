@@ -1,0 +1,25 @@
+{
+  "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+  "tasks": [
+    {
+      "name": "csharpier",
+      "group": "pre-commit",
+      "command": "dotnet",
+      "args": [ "csharpier", "format", "${staged}" ],
+      "include": [ "**/*.cs" ]
+    },
+    {
+      "name": "commit-msg-lint",
+      "group": "commit-msg",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".husky/check-msg.ps1",
+        "${args}"
+      ]
+    }
+  ]
+}
