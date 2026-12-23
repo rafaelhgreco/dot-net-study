@@ -1,6 +1,6 @@
-﻿using WebApplication1.Interfaces;
+﻿using WebApplication1.src.Interfaces;
 
-namespace WebApplication1.Services
+namespace WebApplication1.src.Services
 {
     public class ExpressShipping : IShippingCalculator
     {

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
+using WebApplication1.src.Models;
 
-namespace WebApplication1.Controllers
+namespace WebApplication1.src.Controllers
 {
     [ApiController]
     [Route("[controller]")]

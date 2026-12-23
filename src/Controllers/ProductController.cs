@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using WebApplication1.Interfaces;
 using WebApplication1.Services;
+using WebApplication1.src.Interfaces;
 
 namespace WebApplication1.Controllers
 {

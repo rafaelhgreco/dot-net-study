@@ -1,4 +1,4 @@
-﻿namespace WebApplication1.Models
+﻿namespace WebApplication1.src.Models
 {
     // 'sealed' impede que outras classes herdem de Product
     public sealed class Product : EntityBase
