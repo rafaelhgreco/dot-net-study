@@ -6,3 +6,16 @@ Accept: application/json
 ###
 GET {{WebApplication1_HostAddress}}/product/
 Accept: application/json
+
+### padrão
+GET {{WebApplication1_HostAddress}}/product/shipping?weightKg=2.5&expressOnly=false
+Accept: application/json
+
+### 200 OK só com Express Shipping (63.0).
+GET {{WebApplication1_HostAddress}}/product/shipping?weightKg=4&expressOnly=true
+Accept: application/json
+
+###
+GET {{WebApplication1_HostAddress}}/product/1
+Accept: application/json
+

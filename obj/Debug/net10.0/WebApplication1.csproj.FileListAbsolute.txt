@@ -45,3 +45,6 @@ C:\Users\rafae\source\repos\WebApplication1\WebApplication1\obj\Debug\net10.0\re
 C:\Users\rafae\source\repos\WebApplication1\WebApplication1\obj\Debug\net10.0\WebApplication1.pdb
 C:\Users\rafae\source\repos\WebApplication1\WebApplication1\obj\Debug\net10.0\WebApplication1.genruntimeconfig.cache
 C:\Users\rafae\source\repos\WebApplication1\WebApplication1\obj\Debug\net10.0\ref\WebApplication1.dll
+C:\Users\rafae\source\repos\WebApplication1\WebApplication1\obj\Debug\net10.0\WebApplication1.sourcelink.json
+C:\Users\rafae\source\repos\WebApplication1\WebApplication1\bin\Debug\net10.0\.csharpierrc.json
+C:\Users\rafae\source\repos\WebApplication1\WebApplication1\bin\Debug\net10.0\dotnet-tools.json
