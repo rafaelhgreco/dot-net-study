@@ -175,6 +175,10 @@
   "components": {
     "schemas": {
       "Product": {
+        "required": [
+          "name",
+          "price"
+        ],
         "type": "object",
         "properties": {
           "name": {
@@ -196,7 +200,7 @@
             ],
             "format": "int32"
           },
-          "dataCriacao": {
+          "createdAt": {
             "type": "string",
             "format": "date-time"
           }

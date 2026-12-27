@@ -1,6 +1,6 @@
 [
   {
-    "ContainingType": "WebApplication1.Controllers.ProductController",
+    "ContainingType": "WebApplication1.src.Controllers.ProductController",
     "Method": "Get",
     "RelativePath": "Product",
     "HttpMethod": "GET",
@@ -9,7 +9,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "WebApplication1.Product",
+        "Type": "WebApplication1.src.Models.Product",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -20,7 +20,7 @@
     ]
   },
   {
-    "ContainingType": "WebApplication1.Controllers.ProductController",
+    "ContainingType": "WebApplication1.src.Controllers.ProductController",
     "Method": "GetById",
     "RelativePath": "Product/{id}",
     "HttpMethod": "GET",
@@ -35,7 +35,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "WebApplication1.Product",
+        "Type": "WebApplication1.src.Models.Product",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -46,7 +46,7 @@
     ]
   },
   {
-    "ContainingType": "WebApplication1.Controllers.ProductController",
+    "ContainingType": "WebApplication1.src.Controllers.ProductController",
     "Method": "GetShippingQuotes",
     "RelativePath": "Product/shipping",
     "HttpMethod": "GET",
@@ -77,7 +77,7 @@
     ]
   },
   {
-    "ContainingType": "WebApplication1.Controllers.WeatherForecastController",
+    "ContainingType": "WebApplication1.src.Controllers.WeatherForecastController",
     "Method": "Get",
     "RelativePath": "WeatherForecast",
     "HttpMethod": "GET",
@@ -86,7 +86,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplication1.WeatherForecast, WebApplication1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[WebApplication1.src.Models.WeatherForecast, WebApplication1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

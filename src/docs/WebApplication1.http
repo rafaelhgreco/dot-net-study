@@ -1,21 +1,26 @@
 @WebApplication1_HostAddress = http://localhost:5162
 
+# GET /weatherforecast — retorna 5 previsões aleatórias dos próximos dias (200 OK).
 GET {{WebApplication1_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+# GET /product — retorna o produto fixo "Mechanical Keyboard" (200 OK).
 GET {{WebApplication1_HostAddress}}/product/
 Accept: application/json
 
 ### padrão
+# GET /product/shipping — cotações de frete; weightKg=2.5 e expressOnly=false são os padrões.
+# Retorna Standard ($5/kg) e Express ($12/kg + $15). weightKg <= 0 retorna 400 Bad Request.
 GET {{WebApplication1_HostAddress}}/product/shipping?weightKg=2.5&expressOnly=false
 Accept: application/json
 
-### 200 OK só com Express Shipping (63.0).
+### GET /product/shipping?expressOnly=true — retorna apenas Express Shipping (200 OK, custo 63.0).
 GET {{WebApplication1_HostAddress}}/product/shipping?weightKg=4&expressOnly=true
 Accept: application/json
 
 ###
+# GET /product/{id} — retorna o produto pelo ID; só existe id=1 (outros retornam 404 Not Found).
 GET {{WebApplication1_HostAddress}}/product/1
 Accept: application/json
 

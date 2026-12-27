@@ -1,4 +1,4 @@
-namespace WebApplication1
+namespace WebApplication1.src.Models
 {
     public class WeatherForecast
     {
