@@ -4,62 +4,57 @@
 # Fluxo de teste: sanidade -> produto -> desconto -> frete
 # ============================================================
 
-### 1. Sanidade — GET /weatherforecast
-# Esperado: 200 OK com 5 previsões aleatórias.
-GET {{WebApplication1_HostAddress}}/weatherforecast/
-Accept: application/json
-
-### 2. Produto base — GET /product
+### 1. Produto base — GET /product
 # Esperado: 200 OK com "Mechanical Keyboard" (id 1, 350.00).
 GET {{WebApplication1_HostAddress}}/product/
 Accept: application/json
 
-### 3. Produto por ID — GET /product/1
+### 2. Produto por ID — GET /product/1
 # Esperado: 200 OK com o mesmo produto.
 GET {{WebApplication1_HostAddress}}/product/1
 Accept: application/json
 
-### 4. Produto inexistente — GET /product/999
+### 3. Produto inexistente — GET /product/999
 # Esperado: 404 Not Found.
 GET {{WebApplication1_HostAddress}}/product/999
 Accept: application/json
 
-### 5. Desconto válido — GET /product/1/discount?percentage=10
+### 4. Desconto válido — GET /product/1/discount?percentage=10
 # Esperado: 200 OK; preço de 350.00 para 315.00.
 GET {{WebApplication1_HostAddress}}/product/1/discount?percentage=10
 Accept: application/json
 
-### 6. Desconto inválido — percentage=100
+### 5. Desconto inválido — percentage=100
 # Esperado: 400 Bad Request (desconto deve ficar entre 0 e 100).
 GET {{WebApplication1_HostAddress}}/product/1/discount?percentage=100
 Accept: application/json
 
-### 7. Desconto em produto inexistente — GET /product/2/discount
+### 6. Desconto em produto inexistente — GET /product/2/discount
 # Esperado: 404 Not Found.
 GET {{WebApplication1_HostAddress}}/product/2/discount?percentage=10
 Accept: application/json
 
-### 8. Frete padrão com frete grátis — subtotal 300
+### 7. Frete padrão com frete grátis — subtotal 300
 # Esperado: 200 OK; Standard grátis (subtotal >= 300) e Express 45.00.
 GET {{WebApplication1_HostAddress}}/product/shipping?weightKg=2.5&orderSubtotal=300&expressOnly=false
 Accept: application/json
 
-### 9. Frete padrão sem frete grátis — subtotal 100
+### 8. Frete padrão sem frete grátis — subtotal 100
 # Esperado: 200 OK; Standard 12.50 e Express 45.00.
 GET {{WebApplication1_HostAddress}}/product/shipping?weightKg=2.5&orderSubtotal=100&expressOnly=false
 Accept: application/json
 
-### 10. Apenas Express — expressOnly=true
+### 9. Apenas Express — expressOnly=true
 # Esperado: 200 OK; somente Express, custo 63.00 (4 kg).
 GET {{WebApplication1_HostAddress}}/product/shipping?weightKg=4&expressOnly=true
 Accept: application/json
 
-### 11. Frete inválido — weightKg=0
+### 10. Frete inválido — weightKg=0
 # Esperado: 400 Bad Request (peso deve ser maior que zero).
 GET {{WebApplication1_HostAddress}}/product/shipping?weightKg=0&orderSubtotal=100
 Accept: application/json
 
-### 12. Frete inválido — orderSubtotal negativo
+### 11. Frete inválido — orderSubtotal negativo
 # Esperado: 400 Bad Request (subtotal não pode ser negativo).
 GET {{WebApplication1_HostAddress}}/product/shipping?weightKg=2.5&orderSubtotal=-1
 Accept: application/json

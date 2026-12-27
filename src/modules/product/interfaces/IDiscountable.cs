@@ -1,4 +1,4 @@
-﻿namespace WebApplication1.src.Models;
+﻿namespace WebApplication1.src.modules.product.interfaces;
 
 public interface IDiscountable
 {

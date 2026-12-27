@@ -1,4 +1,4 @@
-﻿namespace WebApplication1.src.Dtos;
+﻿namespace WebApplication1.src.modules.product.dtos;
 
 // DTO tipado para cada cotacao de frete
 public sealed record ShippingQuoteResponse(

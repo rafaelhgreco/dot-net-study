@@ -1,7 +1,7 @@
-﻿using WebApplication1.src.Dtos;
-using WebApplication1.src.Interfaces;
+﻿using WebApplication1.src.modules.product.dtos;
+using WebApplication1.src.modules.product.interfaces;
 
-namespace WebApplication1.src.Services;
+namespace WebApplication1.src.modules.product.services;
 
 public sealed class ShippingQuoteService(
     IEnumerable<IShippingCalculator> calculators,

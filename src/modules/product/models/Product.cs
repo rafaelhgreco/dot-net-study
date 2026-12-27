@@ -1,4 +1,7 @@
-﻿namespace WebApplication1.src.Models;
+﻿using WebApplication1.src.modules.product.interfaces;
+using WebApplication1.src.shared;
+
+namespace WebApplication1.src.modules.product.models;
 
 // 'sealed' impede que outras classes herdem de Product
 public sealed class Product : EntityBase, IDiscountable

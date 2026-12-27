@@ -1,4 +1,4 @@
-﻿namespace WebApplication1.src.Services;
+﻿namespace WebApplication1.src.modules.product.services;
 
 public sealed class StandardShipping(decimal ratePerKg = 5.00m) : ShippingCalculatorBase
 {

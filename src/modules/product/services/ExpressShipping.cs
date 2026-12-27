@@ -1,4 +1,4 @@
-﻿namespace WebApplication1.src.Services;
+﻿namespace WebApplication1.src.modules.product.services;
 
 public sealed class ExpressShipping(decimal ratePerKg = 12.00m, decimal baseFee = 15.00m) : ShippingCalculatorBase
 {

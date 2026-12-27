@@ -1,10 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using WebApplication1.src.Dtos;
-using WebApplication1.src.Interfaces;
-using WebApplication1.src.Models;
-using WebApplication1.src.Services;
+using WebApplication1.src.modules.product.dtos;
+using WebApplication1.src.modules.product.interfaces;
+using WebApplication1.src.modules.product.models;
+using WebApplication1.src.modules.product.services;
+using WebApplication1.src.shared;
 
-namespace WebApplication1.src.Controllers;
+namespace WebApplication1.src.modules.product.controllers;
 
 [ApiController]
 [Route("[controller]")]

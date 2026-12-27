@@ -1,6 +1,6 @@
-﻿using WebApplication1.src.Interfaces;
+﻿using WebApplication1.src.modules.product.interfaces;
 
-namespace WebApplication1.src.Services;
+namespace WebApplication1.src.modules.product.services;
 
 public abstract class ShippingCalculatorBase : IShippingCalculator
 {

@@ -1,6 +1,6 @@
-﻿using WebApplication1.src.Models;
+﻿using WebApplication1.src.modules.product.models;
 
-namespace WebApplication1.src.Dtos;
+namespace WebApplication1.src.modules.product.dtos;
 
 public sealed record ProductResponse(int Id, string Name, decimal Price, DateTime CreatedAt, DateTime? UpdateAt)
 {

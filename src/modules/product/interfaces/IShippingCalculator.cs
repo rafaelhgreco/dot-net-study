@@ -1,4 +1,4 @@
-﻿namespace WebApplication1.src.Interfaces;
+﻿namespace WebApplication1.src.modules.product.interfaces;
 
 public interface IShippingCalculator
 {
