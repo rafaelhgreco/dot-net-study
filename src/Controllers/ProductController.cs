@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WebApplication1.src.Dtos;
 using WebApplication1.src.Interfaces;
 using WebApplication1.src.Models;
 using WebApplication1.src.Services;
@@ -11,26 +12,29 @@ public class ProductController : ControllerBase
 {
     // Endpoint base: GET /Product
     [HttpGet]
-    public ActionResult<Product> Get()
+    public ActionResult<ProductResponse> Get()
     {
         var keyboard = new Product(1, "Mechanical Keyboard", 350.00m);
-        return Ok(keyboard);
+        return Ok(ProductResponse.FromEntity(keyboard));
     }
 
     // Endpoint: GET /Product/1
     [HttpGet("{id:int}")]
-    public ActionResult<Product> GetById([FromRoute] int id)
+    public ActionResult<ProductResponse> GetById([FromRoute] int id)
     {
         if (id != 1)
         {
             return NotFound(new { Message = $"Product {id} not found" });
         }
         var keyboard = new Product(1, "Mechanical Keyboard", 350.00m);
-        return Ok(keyboard);
+        return Ok(ProductResponse.FromEntity(keyboard));
     }
 
     [HttpGet("{id:int}/discount")]
-    public ActionResult<Product> ApplyDiscountPreview([FromRoute] int id, [FromQuery] decimal percentage = 10m)
+    public ActionResult<DiscountPreviewResponse> ApplyDiscountPreview(
+        [FromRoute] int id,
+        [FromQuery] decimal percentage = 10m
+    )
     {
         if (id != 1)
         {
@@ -45,23 +49,21 @@ public class ProductController : ControllerBase
         catch (ArgumentOutOfRangeException ex)
         {
             // Traduz a violacao de regra do dominio para HTTP 400 Bad Request
-            return BadRequest(new { Message = ex.Message });
+            return BadRequest(new ApiErrorResponse(ex.Message));
         }
-        return Ok(
-            new
-            {
-                // Como estamos dentro de WebApplication1, conseguimos ler a propriedade 'internal'
-                Type = keyboard.EntityType,
-                Code = keyboard.InternalCode,
-                Summary = keyboard.GetSummary(),
-                Product = keyboard,
-            }
+
+        var response = new DiscountPreviewResponse(
+            Type: keyboard.EntityType,
+            Code: keyboard.InternalCode,
+            Summary: keyboard.GetSummary(),
+            Product: ProductResponse.FromEntity(keyboard)
         );
+        return Ok(response);
     }
 
     // Responde em GET /Product/shipping?weightKg=2.5&expressOnly=false
     [HttpGet("shipping")]
-    public ActionResult<IEnumerable<object>> GetShippingQuotes(
+    public ActionResult<IEnumerable<ShippingQuoteResponse>> GetShippingQuotes(
         [FromQuery] decimal weightKg = 2.5m,
         [FromQuery] decimal orderSubtotal = 350.00m,
         [FromQuery] bool expressOnly = false
@@ -79,7 +81,7 @@ public class ProductController : ControllerBase
         }
         catch (ArgumentOutOfRangeException ex)
         {
-            return BadRequest(new { Message = ex.Message });
+            return BadRequest(new ApiErrorResponse(ex.Message));
         }
     }
 }
