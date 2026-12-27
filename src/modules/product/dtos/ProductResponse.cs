@@ -1,4 +1,4 @@
-﻿using WebApplication1.src.modules.product.models;
+﻿using WebApplication1.src.modules.product.entities;
 
 namespace WebApplication1.src.modules.product.dtos;
 

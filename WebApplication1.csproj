@@ -16,4 +16,8 @@
   <ItemGroup>
     <None Include="C:\Users\rafae\source\repos\WebApplication1\WebApplication1\.editorconfig" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="src\modules\payment\" />
+  </ItemGroup>
 </Project>

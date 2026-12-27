@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using WebApplication1.src.modules.product.dtos;
+using WebApplication1.src.modules.product.entities;
 using WebApplication1.src.modules.product.interfaces;
-using WebApplication1.src.modules.product.models;
 using WebApplication1.src.modules.product.services;
 using WebApplication1.src.shared;
 
