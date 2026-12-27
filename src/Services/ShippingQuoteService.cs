@@ -12,7 +12,6 @@ public sealed class ShippingQuoteService(
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(weightKg);
         ArgumentOutOfRangeException.ThrowIfNegative(orderSubtotal);
         var selectedCalculators = expressOnly ? calculators.Where(calculator => calculator.IsExpress) : calculators;
-        Console.WriteLine(selectedCalculators);
 
         return selectedCalculators.Select(calculator =>
         {
