@@ -9,16 +9,11 @@ namespace WebApplication1.src.Controllers
     [Route("[controller]")]
     public class ProductController : ControllerBase
     {
-        // Responde em GET /Product
+        // Endpoint base: GET /Product
         [HttpGet]
         public ActionResult<Product> Get()
         {
-            var keyboard = new Product
-            {
-                Id = 1,
-                Name = "Mechanical Keyboard",
-                Price = 350.00m,
-            };
+            var keyboard = new Product(1, "Mechanical Keyboard", 350.00m);
             return Ok(keyboard);
         }
 
@@ -57,13 +52,37 @@ namespace WebApplication1.src.Controllers
             {
                 return NotFound(new { Message = $"Product {id} not found" });
             }
-            var keyboard = new Product
-            {
-                Id = 1,
-                Name = "Mechanical Keyboard",
-                Price = 350.00m,
-            };
+            var keyboard = new Product(1, "Mechanical Keyboard", 350.00m);
             return Ok(keyboard);
+        }
+
+        [HttpGet("{id:int}/discount")]
+        public ActionResult<Product> ApplyDiscountPreview([FromRoute] int id, [FromQuery] decimal percentage = 10m)
+        {
+            if (id != 1)
+            {
+                return NotFound(new { Message = $"Product {id} not found." });
+            }
+            var keyboard = new Product(1, "Mechanical Keyboard", 350.00m);
+            try
+            {
+                // Chama o metodo de dominio; ele atualiza Price e aciona MarkAsUpdated()
+                keyboard.ApplyDiscount(percentage);
+            }
+            catch (ArgumentOutOfRangeException ex)
+            {
+                // Traduz a violacao de regra do dominio para HTTP 400 Bad Request
+                return BadRequest(new { Message = ex.Message });
+            }
+            return Ok(
+                new
+                {
+                    // Como estamos dentro de WebApplication1, conseguimos ler a propriedade 'internal'
+                    Code = keyboard.InternalCode,
+                    Summary = keyboard.GetSummary(),
+                    Product = keyboard,
+                }
+            );
         }
     }
 }

@@ -24,3 +24,7 @@ Accept: application/json
 GET {{WebApplication1_HostAddress}}/product/1
 Accept: application/json
 
+###
+GET {{WebApplication1_HostAddress}}/product/1/discount?percentage=150
+Accept: application/json
+
