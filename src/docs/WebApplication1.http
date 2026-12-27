@@ -10,9 +10,8 @@ GET {{WebApplication1_HostAddress}}/product/
 Accept: application/json
 
 ### padrão
-# GET /product/shipping — cotações de frete; weightKg=2.5 e expressOnly=false são os padrões.
-# Retorna Standard ($5/kg) e Express ($12/kg + $15). weightKg <= 0 retorna 400 Bad Request.
-GET {{WebApplication1_HostAddress}}/product/shipping?weightKg=2.5&expressOnly=false
+# GET /product/shipping
+GET {{WebApplication1_HostAddress}}/product/shipping?weightKg=2.5&orderSubtotal=300&expressOnly=false
 Accept: application/json
 
 ### GET /product/shipping?expressOnly=true — retorna apenas Express Shipping (200 OK, custo 63.0).
@@ -25,6 +24,6 @@ GET {{WebApplication1_HostAddress}}/product/1
 Accept: application/json
 
 ###
-GET {{WebApplication1_HostAddress}}/product/1/discount?percentage=150
+GET {{WebApplication1_HostAddress}}/product/1/discount?percentage=10
 Accept: application/json
 

@@ -1,10 +1,12 @@
 ﻿namespace WebApplication1.src.Models;
 
 // 'sealed' impede que outras classes herdem de Product
-public sealed class Product : EntityBase
+public sealed class Product : EntityBase, IDiscountable
 {
     private string _name = string.Empty;
     private decimal _price;
+
+    public override string EntityType => "Product";
 
     // 'required' obriga quem cria o objeto a preencher estas propriedades
     public string Name

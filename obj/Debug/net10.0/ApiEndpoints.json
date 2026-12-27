@@ -90,6 +90,11 @@
         "IsRequired": false
       },
       {
+        "Name": "orderSubtotal",
+        "Type": "System.Decimal",
+        "IsRequired": false
+      },
+      {
         "Name": "expressOnly",
         "Type": "System.Boolean",
         "IsRequired": false

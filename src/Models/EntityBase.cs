@@ -2,12 +2,14 @@
 
 public abstract class EntityBase(int id)
 {
-    // Identificador unico; 'init' permite definir apenas na criacao do objeto
+    // Validacao na criacao; 'init' impede alteracao posterior
     public int Id { get; init; } = id > 0 ? id : throw new ArgumentOutOfRangeException(nameof(id));
 
     // Data de auditoria protegida; 'private set' impede alteracao externa
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime? UpdatedAt { get; private set; }
+
+    public abstract string EntityType { get; }
 
     protected void MarkAsUpdated()
     {
@@ -15,5 +17,5 @@ public abstract class EntityBase(int id)
     }
 
     // Metodo virtual: oferece um comportamento padrao que classes filhas podem sobrescrever
-    public virtual string GetSummary() => $"Entity #{Id}";
+    public virtual string GetSummary() => $"{EntityType} #{Id}";
 }

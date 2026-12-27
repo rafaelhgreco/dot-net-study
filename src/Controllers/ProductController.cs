@@ -17,34 +17,7 @@ public class ProductController : ControllerBase
         return Ok(keyboard);
     }
 
-    // Responde em GET /Product/shipping?weightKg=2.5&expressOnly=false
-    [HttpGet("shipping")]
-    public ActionResult<IEnumerable<object>> GetShippingQuotes(
-        [FromQuery] decimal weightKg = 2.5m,
-        [FromQuery] bool expressOnly = false
-    )
-    {
-        if (weightKg <= 0)
-        {
-            return BadRequest(new { Message = "Weight must be greater than zero." });
-        }
-        // Polimorfismo em acao: a mesma chamada produz resultados diferentes
-        List<IShippingCalculator> calculators = [new StandardShipping(), new ExpressShipping()];
-
-        if (expressOnly)
-        {
-            calculators = [new ExpressShipping()];
-        }
-
-        var quotes = calculators.Select(calculator => new
-        {
-            Method = calculator.Name,
-            WeightKg = weightKg,
-            Cost = calculator.Calculate(weightKg),
-        });
-        return Ok(quotes);
-    }
-
+    // Endpoint: GET /Product/1
     [HttpGet("{id:int}")]
     public ActionResult<Product> GetById([FromRoute] int id)
     {
@@ -78,10 +51,35 @@ public class ProductController : ControllerBase
             new
             {
                 // Como estamos dentro de WebApplication1, conseguimos ler a propriedade 'internal'
+                Type = keyboard.EntityType,
                 Code = keyboard.InternalCode,
                 Summary = keyboard.GetSummary(),
                 Product = keyboard,
             }
         );
+    }
+
+    // Responde em GET /Product/shipping?weightKg=2.5&expressOnly=false
+    [HttpGet("shipping")]
+    public ActionResult<IEnumerable<object>> GetShippingQuotes(
+        [FromQuery] decimal weightKg = 2.5m,
+        [FromQuery] decimal orderSubtotal = 350.00m,
+        [FromQuery] bool expressOnly = false
+    )
+    {
+        // Polimorfismo em acao: a mesma chamada produz resultados diferentes
+        List<IShippingCalculator> calculators = [new StandardShipping(), new ExpressShipping()];
+
+        var quoteService = new ShippingQuoteService(calculators);
+
+        try
+        {
+            var quotes = quoteService.CalculateQuotes(weightKg, orderSubtotal, expressOnly);
+            return Ok(quotes);
+        }
+        catch (ArgumentOutOfRangeException ex)
+        {
+            return BadRequest(new { Message = ex.Message });
+        }
     }
 }

@@ -1,14 +1,10 @@
-﻿using WebApplication1.src.Interfaces;
+﻿namespace WebApplication1.src.Services;
 
-namespace WebApplication1.src.Services;
-
-public class ExpressShipping(decimal ratePerKg = 12.00m, decimal baseFee = 15.00m) : IShippingCalculator
+public sealed class ExpressShipping(decimal ratePerKg = 12.00m, decimal baseFee = 15.00m) : ShippingCalculatorBase
 {
-    public string Name => "Express Shipping";
+    public override string Name => "Express Shipping";
 
-    public decimal Calculate(decimal weightKg)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(weightKg);
-        return (weightKg * ratePerKg) + baseFee;
-    }
+    public override bool IsExpress => true;
+
+    protected override decimal CalculateCore(decimal weightKg) => (weightKg * ratePerKg) + baseFee;
 }

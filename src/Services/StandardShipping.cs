@@ -1,14 +1,8 @@
-﻿using WebApplication1.src.Interfaces;
+﻿namespace WebApplication1.src.Services;
 
-namespace WebApplication1.src.Services;
-
-public class StandardShipping(decimal ratePerKg = 5.00m) : IShippingCalculator
+public sealed class StandardShipping(decimal ratePerKg = 5.00m) : ShippingCalculatorBase
 {
-    public string Name => "Standard Shipping";
+    public override string Name => "Standard Shipping";
 
-    public decimal Calculate(decimal weightKg)
-    {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(weightKg);
-        return weightKg * ratePerKg;
-    }
+    protected override decimal CalculateCore(decimal weightKg) => weightKg * ratePerKg;
 }
