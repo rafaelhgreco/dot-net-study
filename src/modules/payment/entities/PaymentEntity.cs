@@ -1,9 +1,10 @@
 ﻿using WebApplication1.src.modules.payment.enums;
+using WebApplication1.src.modules.payment.interfaces;
 using WebApplication1.src.shared;
 
 namespace WebApplication1.src.modules.payment.entities;
 
-public sealed class PaymentEntity : EntityBase
+public sealed class PaymentEntity : EntityBase, IRefundable
 {
     private decimal _amount;
     public override string EntityType => "Payment";
@@ -20,10 +21,13 @@ public sealed class PaymentEntity : EntityBase
 
     public PaymentStatusEnum Status { get; private set; } = PaymentStatusEnum.Pending;
 
-    public PaymentEntity(int id, decimal amount)
+    public string? Description { get; private set; }
+
+    public PaymentEntity(int id, decimal amount, string? description = null)
         : base(id)
     {
         Amount = amount;
+        Description = string.IsNullOrWhiteSpace(description) ? null : description.Trim();
     }
 
     public void MarkAsPaid()

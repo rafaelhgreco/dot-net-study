@@ -1,0 +1,89 @@
+# Ajuste a porta conforme seu WebApplication1.http ou Properties/launchSettings.json
+@baseUrl = http://localhost:5162
+
+### 1. Listar métodos disponíveis
+# Esperado: 200 OK | ["Pix", "CreditCard"]
+GET {{baseUrl}}/Payment/methods
+Accept: application/json
+
+### 2. Pix com desconto de 5% (amount >= 200)
+# Esperado: 200 OK | fee: 0, discount: 15, final: 285, status: 1 (Paid)
+POST {{baseUrl}}/Payment
+Content-Type: application/json
+
+{
+  "amount": 300,
+  "paymentMethod": "pix",
+  "description": "Keyboard"
+}
+
+### 3. Pix sem desconto (amount < 200) e sem description (opcional)
+# Esperado: 200 OK | fee: 0, discount: 0, final: 100, status: 1 (Paid)
+POST {{baseUrl}}/Payment
+Content-Type: application/json
+
+{
+  "amount": 100,
+  "paymentMethod": "Pix"
+}
+
+### 4. Cartão de crédito com taxa de 3.5%
+# Esperado: 200 OK | fee: 10.5, discount: 0, final: 310.5, status: 1 (Paid)
+POST {{baseUrl}}/Payment
+Content-Type: application/json
+
+{
+  "amount": 300,
+  "paymentMethod": "CreditCard",
+  "description": "Keyboard"
+}
+
+### 5. Erro: método não suportado
+# Esperado: 400 Bad Request (ApiErrorResponse)
+POST {{baseUrl}}/Payment
+Content-Type: application/json
+
+{
+  "amount": 100,
+  "paymentMethod": "Boleto"
+}
+
+### 6. Erro: valor inválido ([Range])
+# Esperado: 400 Bad Request
+POST {{baseUrl}}/Payment
+Content-Type: application/json
+
+{
+  "amount": 0,
+  "paymentMethod": "Pix"
+}
+
+### 7. Erro: método em branco ([Required])
+# Esperado: 400 Bad Request
+POST {{baseUrl}}/Payment
+Content-Type: application/json
+
+{
+  "amount": 100,
+  "paymentMethod": "   "
+}
+
+### 8. Simulação de estorno (Pending -> Paid -> Refunded)
+# Esperado: 200 OK | status: 2 (Refunded) e updatedAt preenchido
+GET {{baseUrl}}/Payment/1/refund-preview?amount=300
+Accept: application/json
+
+### 9. Simulação de estorno com valor padrão (amount = 300)
+# Esperado: 200 OK | status: 2 (Refunded)
+GET {{baseUrl}}/Payment/1/refund-preview
+Accept: application/json
+
+### 10. Erro: pagamento não encontrado
+# Esperado: 404 Not Found (ApiErrorResponse)
+GET {{baseUrl}}/Payment/99/refund-preview?amount=300
+Accept: application/json
+
+### 11. Erro: valor negativo no estorno
+# Esperado: 400 Bad Request (ApiErrorResponse)
+GET {{baseUrl}}/Payment/1/refund-preview?amount=-10
+Accept: application/json
